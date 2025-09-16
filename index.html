@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Lenda do Duende na Garrafa - Geocities Style</title>
+    <style>
+        /* Estilos Gerais */
+        body {
+            background-color: #000;
+            color: #FFD700; /* Amarelo */
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23000"/><circle cx="20" cy="20" r="5" fill="%23388E3C"/><circle cx="50" cy="50" r="5" fill="%23FF8C00"/><circle cx="80" cy="80" r="5" fill="%23FFD700"/></svg>');
+        }
+        
+        .container {
+            width: 800px;
+            margin: 0 auto;
+            border: 3px solid #FF8C00; /* Laranja */
+            background-color: #000;
+            padding: 10px;
+            position: relative;
+        }
+        
+        /* Contador */
+        .counter {
+            background-color: #388E3C; /* Verde */
+            color: #FFD700; /* Amarelo */
+            padding: 5px;
+            text-align: center;
+            border: 2px dotted #FF8C00; /* Laranja */
+            margin-bottom: 10px;
+        }
+        
+        .blink {
+            animation: blink 1s steps(1) infinite;
+            color: #FFD700; /* Amarelo */
+            font-weight: bold;
+        }
+        
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        
+        /* Cabeçalho */
+        .header {
+            background-color: #388E3C; /* Verde */
+            color: #FFD700; /* Amarelo */
+            padding: 15px;
+            text-align: center;
+            border: 5px double #FF8C00; /* Laranja */
+            margin-bottom: 10px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            text-shadow: 2px 2px #000;
+            margin: 0;
+        }
+        
+        .header p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        
+        .page-button {
+            display: inline-block;
+            background-color: #FF8C00; /* Laranja */
+            color: #000;
+            padding: 8px 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid #FFD700; /* Amarelo */
+            margin-top: 10px;
+        }
+        
+        .page-button:hover {
+            background-color: #FFD700; /* Amarelo */
+            color: #000;
+        }
+        
+        /* Barra Lateral */
+        .sidebar {
+            width: 180px;
+            float: left;
+            background-color: #388E3C; /* Verde */
+            padding: 10px;
+            border: 3px ridge #FF8C00; /* Laranja */
+            margin-right: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .sidebar h3 {
+            color: #FFD700; /* Amarelo */
+            text-align: center;
+            border-bottom: 2px dotted #FFD700; /* Amarelo */
+            padding-bottom: 5px;
+        }
+        
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .sidebar ul li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar ul li a {
+            color: #FFD700; /* Amarelo */
+            text-decoration: none;
+        }
+        
+        .sidebar ul li a:hover {
+            color: #FF8C00; /* Laranja */
+            text-decoration: underline;
+        }
+        
+        .webring {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #FFD700; /* Amarelo */
+        }
+        
+        .webring a {
+            color: #FF8C00; /* Laranja */
+        }
+        
+        /* Conteúdo Principal */
+        .content {
+            overflow: hidden;
+        }
+        
+        .text-section {
+            background-color: #000;
+            padding: 10px;
+            border: 2px dashed #388E3C; /* Verde */
+            margin-bottom: 15px;
+        }
+        
+        .text-section h2 {
+            color: #FF8C00; /* Laranja */
+            border-bottom: 1px solid #FFD700; /* Amarelo */
+            padding-bottom: 5px;
+        }
+        
+        .image-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .image-placeholder {
+            width: 48%;
+            background-color: #000;
+            border: 3px solid #FF8C00; /* Laranja */
+            padding: 5px;
+            position: relative;
+        }
+        
+        .image-placeholder img {
+            max-width: 100%;
+            display: block;
+        }
+        
+        .image-placeholder p {
+            text-align: center;
+            font-size: 12px;
+            color: #FFD700; /* Amarelo */
+            margin: 5px 0 0 0;
+        }
+        
+        .close-button {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        /* Vídeo */
+        .video-container {
+            background-color: #000;
+            padding: 15px;
+            border: 3px groove #FFD700; /* Amarelo */
+            text-align: center;
+            margin-bottom: 15px;
+            clear: both;
+        }
+        
+        .video-container h2 {
+            color: #FF8C00; /* Laranja */
+        }
+        
+        .video-container iframe {
+            border: 3px solid #388E3C; /* Verde */
+        }
+        
+        .video-container p {
+            margin: 10px 0 0 0;
+            color: #FFD700; /* Amarelo */
+        }
+        
+        /* Logo */
+        .logo {
+            background-color: #388E3C; /* Verde */
+            padding: 15px;
+            text-align: center;
+            border: 3px dotted #FFD700; /* Amarelo */
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .logo h2 {
+            color: #FFD700; /* Amarelo */
+            margin-top: 0;
+        }
+        
+        .logo img {
+            border: 3px solid #FF8C00; /* Laranja */
+            padding: 5px;
+            background-color: #000;
+            transition: transform 0.3s;
+        }
+        
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo p {
+            color: #FFD700; /* Amarelo */
+            margin-bottom: 0;
+        }
+        
+        /* Modo Tela Cheia */
+        .fullscreen-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+        }
+        
+        .fullscreen-mode img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 5px solid #FF8C00;
+            box-shadow: 0 0 30px #FFD700;
+        }
+        
+        .close-fullscreen {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #FF8C00;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            text-shadow: 0 0 5px #000;
+        }
+        
+        /* Livro de Visitantes */
+        .guestbook {
+            background-color: #000;
+            padding: 15px;
+            border: 3px double #FF8C00; /* Laranja */
+            margin-bottom: 15px;
+        }
+        
+        .guestbook h2 {
+            color: #FFD700; /* Amarelo */
+            text-align: center;
+        }
+        
+        .guestbook p {
+            color: #FFD700; /* Amarelo */
+        }
+        
+        .guestbook form {
+            background-color: #388E3C; /* Verde */
+            padding: 10px;
+            border: 2px solid #FFD700; /* Amarelo */
+        }
+        
+        .guestbook input[type="text"],
+        .guestbook textarea {
+            background-color: #000;
+            border: 1px solid #FF8C00; /* Laranja */
+            color: #FFD700; /* Amarelo */
+            padding: 3px;
+        }
+        
+        .guestbook input[type="submit"] {
+            background-color: #FF8C00; /* Laranja */
+            color: #000;
+            border: 2px solid #FFD700; /* Amarelo */
+            padding: 5px 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .guestbook input[type="submit"]:hover {
+            background-color: #FFD700; /* Amarelo */
+        }
+        
+        /* Rodapé */
+        .footer {
+            background-color: #388E3C; /* Verde */
+            color: #FFD700; /* Amarelo */
+            padding: 10px;
+            text-align: center;
+            border-top: 3px solid #FF8C00; /* Laranja */
+            clear: both;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            font-size: 12px;
+        }
+        
+        /* Animações e Efeitos Especiais */
+        .marquee {
+            height: 25px;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+            color: #FF8C00; /* Laranja */
+            border: 1px solid #FFD700; /* Amarelo */
+            margin: 5px 0;
+        }
+        
+        .marquee p {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            line-height: 25px;
+            text-align: center;
+            transform: translateX(100%);
+            animation: marquee 15s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .star {
+            position: absolute;
+            background-color: #FFD700; /* Amarelo */
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+        
+        .visitor-counter {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background-color: #FF8C00; /* Laranja */
+            color: #000;
+            padding: 5px;
+            border: 2px solid #FFD700; /* Amarelo */
+            font-size: 10px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <!-- Efeito de estrelas (típico do Geocities) -->
+    <div class="star" style="top: 50px; left: 100px; animation-delay: 0s;"></div>
+    <div class="star" style="top: 150px; left: 700px; animation-delay: 0.5s;"></div>
+    <div class="star" style="top: 300px; left: 300px; animation-delay: 1s;"></div>
+    <div class="star" style="top: 450px; left: 600px; animation-delay: 1.5s;"></div>
+    <div class="star" style="top: 200px; left: 900px; animation-delay: 0.7s;"></div>
+    
+    <div class="visitor-counter">Visitantes: <span class="blink">12345</span></div>
+    
+    <div class="marquee">
+        <p>★ Bem-vindo ao site mais misterioso da internet! ★ Este site é melhor visualizado no Netscape Navigator ★</p>
+    </div>
+    
+    <div class="container">
+        <div class="counter">
+            <p>Visitante número: <span class="blink">12345</span></p>
+        </div>
+        
+        <div class="header">
+            <h1>Documentário: A Lenda do Duende na Garrafa</h1>
+            <p>Explore o mistério secular que intriga estudiosos e entusiastas do mundo sobrenatural</p>
+            <a href="informativo.html" class="page-button">Tabela de Licenças</a>
+        </div>
+        
+        <div class="sidebar">
+            <h3>Links Interessantes</h3>
+            <ul>
+                <li><a href="#">Sociedade de Folclore</a></li>
+                <li><a href="#">Mistérios Não Resolvidos</a></li>
+                <li><a href="#">Lendas Urbanas</a></li>
+                <li><a href="#">Artefatos Místicos</a></li>
+            </ul>
+            
+            <div class="webring">
+                <p>Parte do Webring de Mistérios:</p>
+                <a href="#"><< Anterior</a> | <a href="#">Próximo >></a>
+            </div>
+            
+            <img src="Gemini_Generated_Image_5imtw75imtw75imt.png" alt="Logo X" style="max-width: 100px; margin-top: 15px; border: 2px solid #FF8C00;">
+            <p style="font-size: 10px; margin-top: 5px;">Nosso Mascote</p>
+        </div>
+        
+        <div class="content">
+            <div class="text-section">
+                <h2>A História</h2>
+                <p>A lenda do duende na garrafa remonta ao século XVII, quando relatos de criaturas sobrenaturais presas em recipientes começaram a surgir em várias regiões da Europa. Esses seres, conhecidos como "duendes" ou "gênios", supostamente possuíam poderes mágicos e concediam desejos em troca de liberdade.</p>
+                
+                <p>De acordo com as narrativas tradicionais, quem possuía a garrafa com o duende inside teria acesso a poderes sobrenaturais, mas também estaria sujeito a maldições e azar caso não libertasse a criatura após três desejos. Esta dualidade entre benefício e risco caracteriza muitas lendas sobre entidades místicas contidas em objetos.</p>
+                
+                <p>O simbolismo das cores na representação desta lenda é significativo. O verde (#388E3C) frequentemente associado ao duende representa sua conexão com a natureza e aspectos mágicos, mas também pode simbolizar perigo e corrupção, refletindo a dualidade da lenda. Já o laranja (#FF8C00) das garrafas e detalhes remete ao exótico e ao sobrenatural, cores quentes que transmitem energia vibrante e mistério.</p>
+            </div>
+            
+            <div class="image-section">
+                <div class="image-placeholder">
+                    <img src="letrax.png" class="close-button" alt="Fechar">
+                    <img src="https://acdn-us.mitiendanube.com/stores/001/058/007/products/img_20210908_1859108751-644f843eb80f73cfd416311458772469-1024-1024.jpg" alt="Duende na garrafa">
+                    <p>Figura 1: Representação artística do duende na garrafa</p>
+                </div>
+                
+                <div class="image-placeholder">
+                    <img src="letrax.png" class="close-button" alt="Fechar">
+                    <img src="https://media.istockphoto.com/id/121693629/pt/foto/vintage-natal.jpg?s=1024x1024&w=is&k=20&c=O1U2OefPp9u5yV5hNx7Br9s8BlJkAOMRW_52rZQaGhk=" alt="Garrafa vintage natalina">
+                    <p>Figura 2: Garrafa vintage similar às que supostamente continham duendes</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="video-container">
+            <h2>Documentário Exclusivo</h2>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/CZDGJTvVlYQ?si=dPz-x69Vuarq-OF2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p>Documentário completo sobre a Lenda do Duende na Garrafa</p>
+        </div>
+        
+        <div class="logo">
+            <h2>Nosso Logo</h2>
+            <img src="Gemini_Generated_Image_5imtw75imtw75imt.png" alt="Logo" id="site-logo" style="width: 150px; height: 150px;">
+            <p>Clique na logo para ver em tela cheia!</p>
+        </div>
+        
+        <div class="guestbook">
+            <h2>Livro de Visitantes</h2>
+            <p>Deixe seu comentário:</p>
+            <form>
+                <p>Nome: <input type="text" name="name"></p>
+                <p>Email: <input type="text" name="email"></p>
+                <p>Comentário:<br>
+                <textarea name="comment" rows="4" cols="50"></textarea></p>
+                <input type="submit" value="Assinar">
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>Site criado em agorinha pouco || olha lá</p>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidade simples para o botão de fechar
+        document.querySelectorAll('.close-button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.parentElement.style.display = 'none';
+            });
+        });
+        
+        // Contador de visitantes (fictício)
+        let count = 12345;
+        setInterval(() => {
+            count++;
+            document.querySelectorAll('.blink').forEach(el => {
+                if (el.textContent.match(/^\d+$/)) {
+                    el.textContent = count;
+                }
+            });
+        }, 5000);
+        
+        // Efeito de cursor personalizado (opcional)
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(star => {
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+            });
+        });
+        
+        // Funcionalidade de tela cheia para a logo
+        const logo = document.getElementById('site-logo');
+        const logoContainer = document.querySelector('.logo');
+        
+        logoContainer.addEventListener('click', function() {
+            // Criar elemento para modo de tela cheia
+            const fullscreenDiv = document.createElement('div');
+            fullscreenDiv.className = 'fullscreen-mode';
+            
+            // Adicionar a imagem ao modo de tela cheia
+            const fullscreenImg = document.createElement('img');
+            fullscreenImg.src = logo.src;
+            fullscreenImg.alt = logo.alt;
+            
+            // Adicionar botão de fechar
+            const closeButton = document.createElement('div');
+            closeButton.className = 'close-fullscreen';
+            closeButton.innerHTML = 'X';
+            closeButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                document.body.removeChild(fullscreenDiv);
+            });
+            
+            // Adicionar elementos ao DOM
+            fullscreenDiv.appendChild(fullscreenImg);
+            fullscreenDiv.appendChild(closeButton);
+            document.body.appendChild(fullscreenDiv);
+            
+            // Fechar ao clicar em qualquer lugar
+            fullscreenDiv.addEventListener('click', function(e) {
+                if (e.target === fullscreenDiv) {
+                    document.body.removeChild(fullscreenDiv);
+                }
+            });
+            
+            // Fechar com a tecla ESC
+            document.addEventListener('keydown', function closeOnEsc(e) {
+                if (e.key === 'Escape') {
+                    document.body.removeChild(fullscreenDiv);
+                    document.removeEventListener('keydown', closeOnEsc);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
